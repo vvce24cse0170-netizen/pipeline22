@@ -1,0 +1,33 @@
+pipeline{
+  agent any{
+    stages{
+      stage('checkout'){
+        steps{
+          checkout sum;
+        }}
+            stage('build'){
+        steps{
+          echo'compiling java apllication'
+          bat'java app.java appTest.java
+        }}
+       stage('test'){
+      steps{
+          echo'executing automated application'
+          bat'java.cp- appTest'
+        }}
+       stage('run application'){
+          steps{
+          echo'run java apllication'
+          bat'java.cp- app'
+        }}
+      post{
+        success{
+          'CI-pipeline completed succesfully'
+        }
+        failure{
+          'CI-pipeline failed'
+        }
+      }
+    }
+  }
+}
